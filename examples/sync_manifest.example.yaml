@@ -1,0 +1,55 @@
+version: 1
+
+defaults:
+  backup_before_overwrite: true
+  protect_if_changed: true
+  create_parent_dirs: true
+  exclude_patterns:
+    - "*.lock"
+    - ".DS_Store"
+    - "__pycache__"
+    - "*.pyc"
+    - ".git"
+
+shared:
+  memories:
+    source: "memory"
+    targets:
+      - name: "assistant_a_memory"
+        type: "dir"
+        path: "/path/to/assistant-a/memory"
+      - name: "assistant_b_memory"
+        type: "dir"
+        path: "/path/to/assistant-b/memory"
+
+  skills:
+    source: "skills"
+    targets:
+      - name: "assistant_a_skills"
+        type: "dir"
+        path: "/path/to/assistant-a/skills"
+      - name: "assistant_b_skills"
+        type: "dir"
+        path: "/path/to/assistant-b/skills"
+
+rules:
+  enabled: false
+  note: "Rule sync stays staged until target rule priority and overlays are clearly defined."
+  sources:
+    - "rules/shared_global.md"
+    - "rules/environment_overlay.md"
+    - "rules/tool_mapping.md"
+  planned_targets:
+    - name: "assistant_a_rules"
+      path: "/path/to/assistant-a/MAIN_RULE_FILE.md"
+    - name: "assistant_b_rules"
+      path: "/path/to/assistant-b/MAIN_RULE_FILE.md"
+
+deferred_targets:
+  - name: "experimental_agent"
+    reason: "Rule ownership and local-only behavior are not settled yet."
+    paths:
+      memories: "/path/to/experimental-agent/memory"
+      skills: "/path/to/experimental-agent/skills"
+      rules:
+        - "/path/to/experimental-agent/MAIN_RULE_FILE.md"
